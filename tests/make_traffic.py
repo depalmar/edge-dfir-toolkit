@@ -46,6 +46,8 @@ def make(benign: int = 20000, seed: int = 1, jitter: float = 0.3) -> list[dict]:
             put(t, (src, "198.51.100.53", 53), "dns", rng.randint(60, 180), rng.randint(80, 500))
         else:
             put(t, (src, dst, 443), "ssl", int(rng.lognormvariate(8, 1.2)), int(rng.lognormvariate(10.5, 1.5)))
+    for i in range(180):                               # one busy person, one hour, 180 sites
+        put(2 * DAY + 10 * 3600 + rng.uniform(0, 3500), ("10.1.0.130", web[i], 443), "ssl", 3000, 40000)
     for h in range(30, 60):                            # time sync, every 1024 s
         for k in range(200):
             put(h + k * 1024 + rng.uniform(-5, 5) + 10, (f"10.1.0.{h}", TIME_SERVER, 123), "ntp", 76, 76)

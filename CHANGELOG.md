@@ -7,8 +7,9 @@
   one-line rule cannot: sessions at regular intervals, uploads split over many
   sessions, large DNS sessions, an application on another protocol's port,
   scanning, and addresses in the published indicator sets. It reads CSV or
-  TSV with a header, JSON lines and key=value logs, needs no case, and makes no
-  network connection. A check whose columns are missing is `not-evaluated`.
+  TSV with a header, JSON lines, key=value logs and PAN-OS comma syslog, needs
+  no case, and makes no network connection. A cut-off file is read as far as it
+  goes and reported as an evidence gap. A check whose columns are missing is `not-evaluated`.
   Its thresholds are this project's inference, tested on synthetic data only.
 
 ## 0.19.4 - 2026-12-28 - Sigma rules that load offline

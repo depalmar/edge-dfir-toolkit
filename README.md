@@ -143,11 +143,12 @@ python -m edgetriage traffic sessions.csv --known-good our-ntp-and-update-server
 ```
 
 Reads exported firewall sessions (CSV or TSV with a header, JSON lines,
-key=value syslog; gzip is fine) and writes `traffic.md` and `traffic.json`:
+key=value syslog, PAN-OS comma syslog; gzip is fine) and writes `traffic.md` and `traffic.json`:
 regular intervals, large or slow uploads, large DNS sessions, applications on
 the wrong port, scanning, and addresses in the published indicator sets. These
 are leads to review, not a verdict: time sync and update checks are periodic
-too, so each lead says how many sources use the destination. Name a column it
+too, so each lead says how many sources use the destination, and whether the
+firewall allowed it. Name a column it
 does not recognise with `--map src=ColumnName`. It runs offline. The thresholds
 have been tested on synthetic data only (`tests/make_traffic.py`).
 

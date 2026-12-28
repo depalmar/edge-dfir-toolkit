@@ -961,6 +961,7 @@ No claim changed: in every case the source still says what the record says.
 | What | How checked | Result |
 |---|---|---|
 | `edge-triage traffic` thresholds | Synthetic sessions from `tests/make_traffic.py`: five planted pairs, one scan, benign traffic to external addresses | All six found. The only benign leads were a time server's 30 clients. Not run on real logs: treat every threshold as inferred |
+| PAN-OS traffic syslog field positions | The vendor's "Traffic Log Fields" format line for PAN-OS 10.1 | Matches; tested on a constructed line, not a captured one |
 
 ## Device verification
 

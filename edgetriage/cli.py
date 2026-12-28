@@ -302,7 +302,7 @@ def build_parser() -> argparse.ArgumentParser:
     b.set_defaults(fn=cmd_brief)
 
     f = sub.add_parser("traffic", help="find leads in exported firewall traffic logs (offline; no case needed)")
-    f.add_argument("files", nargs="+", help="CSV or TSV with a header, JSON lines or key=value logs; .gz is read as is")
+    f.add_argument("files", nargs="+", help="CSV or TSV with a header, JSON lines, key=value or PAN-OS syslog; .gz is read as is")
     f.add_argument("--output", default="./traffic-report", metavar="DIR")
     f.add_argument("--map", action="append", metavar="FIELD=COLUMN",
                    help="name a column the aliases miss, e.g. src=ClientAddr (repeatable)")
