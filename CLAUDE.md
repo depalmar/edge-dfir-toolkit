@@ -128,7 +128,8 @@ the validator enforces it.
 **Every Sigma rule is attached to the detection it expresses.** A pack
 detection lists its SIEM rules in `sigma:`; the validator fails on a link to a
 missing file and on a rule nothing links, unless the rule is tagged
-`edge-dfir.standalone`. Regex rules match `Message`, the raw log line.
+`edge-dfir.standalone`. Regex rules match `Message`, the raw log line, and use no
+lookaround: offline engines refuse it, one of them for the whole folder.
 
 **Detections are Sigma and YARA only.** No SPL, KQL, XQL, ES|QL or any vendor
 dialect. Converting inside CI to prove a rule parses is fine; committing the

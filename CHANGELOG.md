@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.4 - 2026-12-28 - Sigma rules that load offline
+
+- **Two Sigma rules no longer use lookaround**
+  (`panos_cve_2025_0108_0111_threat_id`, `netscaler_cve_2026_3055_wsfed_wctx`).
+  RSigma refused the whole rule folder because of them, and Zircolite skipped
+  both. They match the same lines as before, and a test keeps lookaround out of
+  the Sigma rules.
+- The README shows how to run the rules on raw log lines without a SIEM.
+
 ## 0.19.3 - 2026-11-08 - Every rendered-host quote, read live
 
 - **108 quotes on pages that render in the browser were read live.** 102

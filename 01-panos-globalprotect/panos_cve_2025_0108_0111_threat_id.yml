@@ -20,7 +20,7 @@ logsource:
   service: threat
 detection:
   selection:
-    Message|re: '(?<![0-9])51000[01](?![0-9])'
+    Message|re: '(^|[^0-9])51000[01]([^0-9]|$)'
   condition: selection
 falsepositives:
   - The number appearing in an unrelated field; read the matching line.

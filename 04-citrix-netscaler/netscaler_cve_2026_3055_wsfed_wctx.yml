@@ -18,7 +18,7 @@ logsource:
   category: webserver
 detection:
   selection:
-    Message|re: '/wsfed/passive\?([^\s"&]*&)*wctx(?=[\s"&]|$)'
+    Message|re: '/wsfed/passive\?([^\s"&]*&)*wctx([\s"&]|$)'
   condition: selection
 falsepositives:
   - Vulnerability scanners and researchers' check scripts.
