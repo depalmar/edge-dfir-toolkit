@@ -17,7 +17,7 @@ logsource:
   service: fortigate
 detection:
   selection:
-    Message|re: '\bui="jsconsole[^"]*".*action="Add".*cfgpath="system\.admin"'
+    Message|re: '(^|[^A-Za-z0-9_])ui="jsconsole[^"]*".*action="Add".*cfgpath="system\.admin"'
   condition: selection
 falsepositives:
   - None expected.

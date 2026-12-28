@@ -151,6 +151,19 @@ cases/IR-2026-031/
 └── llm_brief.md               # prompt with numbered, hashed records
 ```
 
+### Run the Sigma rules on raw logs, without a SIEM
+
+Most rules match `Message`, the raw log line, so wrapping each line is enough:
+
+```bash
+python -c "import json,sys; [print(json.dumps({'Message': l.rstrip()})) for l in sys.stdin]" < fw.log > fw.jsonl
+rsigma engine eval -r 02-fortinet-fortios/ -e @fw.jsonl
+```
+
+Rules with `category: webserver` that read `cs-uri-stem` and similar fields need
+a parsed web log instead. Try a line you know should match first: a field name
+that does not line up gives no hits, not an error.
+
 ---
 
 ## Platforms

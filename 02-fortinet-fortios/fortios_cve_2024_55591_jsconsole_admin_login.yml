@@ -19,7 +19,7 @@ logsource:
   service: fortigate
 detection:
   selection:
-    Message|re: 'logdesc="Admin login successful".*\bui="jsconsole'
+    Message|re: 'logdesc="Admin login successful"(.*[^A-Za-z0-9_])?ui="jsconsole'
   condition: selection
 falsepositives:
   - None expected; administrators do not normally log in through jsconsole.

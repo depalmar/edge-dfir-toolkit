@@ -948,6 +948,14 @@ the rest through Firecrawl's rendered HTML, each checked with the checker's own
 
 No claim changed: in every case the source still says what the record says.
 
+## 2026-12-28 - Sigma rules in offline engines (0.19.4)
+
+| What | How checked | Result |
+|---|---|---|
+| Sigma rules in RSigma 0.31.0 and Zircolite 4.12.0 | The whole rule set run over synthetic log lines | Two rules used lookaround. RSigma refused the folder; Zircolite skipped both. Rewritten without it, all 45 load in each |
+| Sigma rules in pySigma 2.5.0 with the Elasticsearch backend 2.3.0 | Every rule converted, as CI does | Ten failed: the two above, seven on `\b`, one on `\x` in a character class. All 45 convert after the rewrite |
+| Old and new regexes of the eight | 300,000 generated lines per rule | Seven never disagreed. The NetScaler rule differs only on characters above U+00FF, by design |
+
 ## Device verification
 
 | Date | Platform / release | Step | Change | Basis |

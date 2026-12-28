@@ -20,7 +20,7 @@ logsource:
   service: fortigate
 detection:
   selection:
-    Message|re: 'logid="0100032001".*\bmethod="sso"'
+    Message|re: 'logid="0100032001"(.*[^A-Za-z0-9_])?method="sso"'
   condition: selection
 falsepositives:
   - Organisations that use FortiCloud SSO for administration.
