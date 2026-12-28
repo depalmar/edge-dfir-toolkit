@@ -77,7 +77,7 @@ edge-dfir-toolkit/
 ├── 10-f5-bigip/
 ├── 11-sonicwall-sma1000/
 ├── 12-sonicwall-sonicos/
-├── edgetriage/               # the engine: collect, ingest, analyze, timeline, brief
+├── edgetriage/               # the engine: collect, ingest, analyze, timeline, brief, traffic
 ├── collectors/profiles/      # declarative per-vendor collection profiles
 ├── artifacts/
 │   ├── catalog/              # EDGE-NNNN platforms: access, collection paths, per-artifact detail
@@ -135,6 +135,22 @@ python tests/make_fixtures.py /tmp/fx
 python -m edgetriage collect --profile cisco-asa --case-id DEMO --replay /tmp/fx/asa-compromised
 python -m edgetriage analyze cases/DEMO
 ```
+
+### Traffic logs, without a case
+
+```bash
+python -m edgetriage traffic sessions.csv --known-good our-ntp-and-update-servers.txt
+```
+
+Reads exported firewall sessions (CSV or TSV with a header, JSON lines,
+key=value syslog, PAN-OS comma syslog; gzip is fine) and writes `traffic.md` and `traffic.json`:
+regular intervals, large or slow uploads, large DNS sessions, applications on
+the wrong port, scanning, and addresses in the published indicator sets. These
+are leads to review, not a verdict: time sync and update checks are periodic
+too, so each lead says how many sources use the destination, and whether the
+firewall allowed it. Name a column it
+does not recognise with `--map src=ColumnName`. It runs offline. The thresholds
+have been tested on synthetic data only (`tests/make_traffic.py`).
 
 ### Case layout
 

@@ -61,6 +61,10 @@ Ordered by value. Effort figures are judgment, not measurement.
   device did, from any source it does not control (sign-ins, the next
   firewall's sessions, flows), so NetFlow is not required. Next:
   device-sourced transfers, against exported data.
+- Traffic-log leads (`edge-triage traffic`, 0.20.0): thresholds are tested on
+  synthetic data only. Next: a contributed, sanitized export from a real
+  network to measure how many benign pairs they flag, and headerless syslog
+  exports.
 - SonicWall SonicOS (0.19.0) has no collection profile. Next: run `no cli
   pager session` and the read-only `show` commands on an NSv virtual firewall,
   confirm the pager change is not saved, and write the profile from that. A
