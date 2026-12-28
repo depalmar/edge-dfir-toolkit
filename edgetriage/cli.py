@@ -7,10 +7,12 @@
   edge-triage analyze  <case> [--baseline b.json] [--window-start 2026-10-01T00:00:00]
   edge-triage timeline <case>
   edge-triage brief    <case>
+  edge-triage traffic  sessions.csv [more.jsonl] [--output DIR] [--known-good FILE]
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import getpass
 import os
 import sys
@@ -24,6 +26,7 @@ from .custody import Case
 from .notice import replay_note, unvalidated_notice
 from .profiles import ProfileError, available_profiles, get_profile, load_profile
 from .report_extras import build_brief, build_timeline
+from .traffic import Limits, analyze_traffic, load_known_good, write_report
 from .transport import ReplayTransport, SSHTransport, TransportError
 
 
@@ -192,6 +195,25 @@ def cmd_brief(a) -> int:
     return 0
 
 
+def cmd_traffic(a) -> int:
+    lim = Limits(min_sessions=a.min_sessions, max_cv=a.max_cv, upload_mb=a.upload_mb, fanout=a.fanout)
+    try:
+        out = analyze_traffic([Path(f) for f in a.files], own_map=_vars(a.map), internal=a.internal,
+                              known_good=load_known_good(Path(a.known_good)) if a.known_good else None, limits=lim)
+    except (ValueError, OSError, csv.Error) as e:
+        print(f"[!] {e}", file=sys.stderr)
+        return 2
+    write_report(out, Path(a.output))
+    print(f"{out['result']}: {len(out['leads'])} pair(s), {len(out['scans'])} scan(s) to review")
+    for c in out["checks"]:
+        print(f"  [{c['status']}] {c['id']}" + (f" x{c['hits']}" if c["hits"] else "")
+              + (f" - {c['reason']}" if c.get("reason") else ""))
+    for g in out["evidence_gaps"]:
+        print(f"  gap: {g}")
+    print(f"  report: {Path(a.output) / 'traffic.md'}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="edge-triage", description="Forensic triage for edge devices.")
     ap.add_argument("--version", action="version", version=f"edgetriage {__version__}")
@@ -278,6 +300,20 @@ def build_parser() -> argparse.ArgumentParser:
     b = sub.add_parser("brief", help="write an LLM brief with cited, hashed records")
     b.add_argument("case")
     b.set_defaults(fn=cmd_brief)
+
+    f = sub.add_parser("traffic", help="find leads in exported firewall traffic logs (offline; no case needed)")
+    f.add_argument("files", nargs="+", help="CSV or TSV with a header, JSON lines or key=value logs; .gz is read as is")
+    f.add_argument("--output", default="./traffic-report", metavar="DIR")
+    f.add_argument("--map", action="append", metavar="FIELD=COLUMN",
+                   help="name a column the aliases miss, e.g. src=ClientAddr (repeatable)")
+    f.add_argument("--internal", action="append", metavar="CIDR",
+                   help="your own public ranges, treated as internal (repeatable)")
+    f.add_argument("--known-good", metavar="FILE", help="addresses or CIDRs to leave out, one per line; the rows are counted")
+    f.add_argument("--min-sessions", type=int, default=Limits.min_sessions)
+    f.add_argument("--max-cv", type=float, default=Limits.max_cv, help="how uneven a beacon's intervals may be (std dev / mean)")
+    f.add_argument("--upload-mb", type=float, default=Limits.upload_mb)
+    f.add_argument("--fanout", type=int, default=Limits.fanout, help="hosts or ports reached in one hour")
+    f.set_defaults(fn=cmd_traffic)
     return ap
 
 

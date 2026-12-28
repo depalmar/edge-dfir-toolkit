@@ -29,6 +29,7 @@ python tests/make_fixtures.py /tmp/fx         # regenerate fixtures to poke at b
 python -m edgetriage plan --profile <name> [--allow-bundle] [--break-glass]
 python -m edgetriage collect --profile <name> --case-id X --replay /tmp/fx/<fixture>
 python -m edgetriage analyze cases/X [--baseline b.json] [--window-start ISO] [--forwarded siem.jsonl] [--activity signins.jsonl] [--memory-yara r.yar] [--memory-symbols DIR]
+python -m edgetriage traffic sessions.csv [--known-good f.txt] [--map src=Col]   # traffic-log leads; offline, no case
 python artifacts/scripts/build_site.py --check   # site data contract, writes nothing
 python artifacts/scripts/build_site.py           # docs/site/index.html (CI does this; never commit it)
 python artifacts/scripts/mappings.py [--check]   # MAPPINGS.md is generated
