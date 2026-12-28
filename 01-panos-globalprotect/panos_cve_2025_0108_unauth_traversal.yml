@@ -19,7 +19,7 @@ logsource:
   category: webserver
 detection:
   selection:
-    Message|re: '(?i)/unauth/[^\s"?]*%252e%252e/[^\s"?]*/PAN_help/[^\s"?]+\.(css|js|html?)\b'
+    Message|re: '(?i)/unauth/[^\s"?]*%252e%252e/[^\s"?]*/PAN_help/[^\s"?]+\.(css|js|html?)([^A-Za-z0-9_]|$)'
   condition: selection
 falsepositives:
   - Vulnerability scanners send the same request.

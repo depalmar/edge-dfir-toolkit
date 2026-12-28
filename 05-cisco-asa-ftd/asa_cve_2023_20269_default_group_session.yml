@@ -24,7 +24,7 @@ logsource:
   service: asa
 detection:
   selection:
-    Message|re: '%ASA-(7-734003|4-113019):.*\b(DefaultADMINGroup|DefaultL2LGroup)\b'
+    Message|re: '%ASA-(7-734003|4-113019):(.*[^A-Za-z0-9_])?(DefaultADMINGroup|DefaultL2LGroup)([^A-Za-z0-9_]|$)'
   condition: selection
 falsepositives:
   - Sites that deliberately use the default connection profiles for remote access.

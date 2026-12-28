@@ -18,7 +18,7 @@ logsource:
   service: fortigate
 detection:
   selection:
-    Message|re: 'logid="0100044547".*\buser="[^"@]+@[^"]+".*action="Add".*cfgpath="system\.admin"'
+    Message|re: 'logid="0100044547"(.*[^A-Za-z0-9_])?user="[^"@]+@[^"]+".*action="Add".*cfgpath="system\.admin"'
   condition: selection
 falsepositives:
   - Administrators who sign in with FortiCloud SSO and add admins as part of normal work.
