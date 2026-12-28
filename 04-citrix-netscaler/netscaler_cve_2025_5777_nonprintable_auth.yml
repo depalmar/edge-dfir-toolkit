@@ -27,7 +27,10 @@ logsource:
   service: netscaler
 detection:
   selection:
-    Message|re: (AAA Message.*Authentication is rejected for .*[\x80-\xff]|LOGIN_FAILED.*User .*[\x00-\x08\x0e-\x1f\x7f-\xff])
+    # Double quotes on purpose: YAML turns the escapes into the characters themselves,
+    # because some converters refuse \x inside a regex character class. [^\t-\r -~] is any
+    # character that is neither printable ASCII nor white space.
+    Message|re: "(AAA Message.*Authentication is rejected for .*[\x80-\xff]|LOGIN_FAILED.*User .*[^\t-\r -~])"
   condition: selection
 falsepositives:
 - Collectors that re-encode bytes may hide or create them. Baseline first.

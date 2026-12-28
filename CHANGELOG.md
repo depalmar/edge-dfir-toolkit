@@ -5,8 +5,14 @@
 - **Two Sigma rules no longer use lookaround**
   (`panos_cve_2025_0108_0111_threat_id`, `netscaler_cve_2026_3055_wsfed_wctx`).
   RSigma refused the whole rule folder because of them, and Zircolite skipped
-  both. They match the same lines as before, and a test keeps lookaround out of
-  the Sigma rules.
+  both. They match the same lines as before.
+- **Eight more rules convert to Lucene again.** The current Elasticsearch
+  backend refuses `\b`, and `\x` inside a character class, so CI's conversion
+  step failed. Seven match the same lines as before. The eighth,
+  `netscaler_cve_2025_5777_nonprintable_auth`, also catches characters above
+  U+00FF in a LOGIN_FAILED user, which includes the replacement character a
+  collector writes for bytes it cannot decode.
+- A test keeps lookaround, `\b` and `\x` out of the rules' regexes.
 - The README shows how to run the rules on raw log lines without a SIEM.
 
 ## 0.19.3 - 2026-11-08 - Every rendered-host quote, read live

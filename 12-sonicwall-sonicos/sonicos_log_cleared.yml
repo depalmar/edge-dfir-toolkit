@@ -20,7 +20,7 @@ logsource:
   service: sonicos
 detection:
   selection:
-    Message|re: '(\bm=5\b.*msg="Log Cleared"|msg="Log Cleared".*\bm=5\b)'
+    Message|re: '((^|[^A-Za-z0-9_])m=5[^A-Za-z0-9_].*msg="Log Cleared"|msg="Log Cleared"(.*[^A-Za-z0-9_])?m=5([^A-Za-z0-9_]|$))'
   condition: selection
 falsepositives:
   - An administrator clearing the log. Ask who did it and why; the event before it names the session.

@@ -9,8 +9,9 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_sigma_regexes_use_no_lookaround():
-    """Offline Sigma engines built on linear-time regex refuse lookaround, and one refuses the whole folder with it."""
+def test_sigma_regexes_are_portable():
+    """Linear-time engines refuse lookaround, one of them for the whole folder; the Lucene
+    converter refuses \\b, and \\x in a character class."""
     def patterns(node, key=""):
         if isinstance(node, dict):
             for k, v in node.items():
@@ -25,5 +26,5 @@ def test_sigma_regexes_use_no_lookaround():
         for doc in yaml.safe_load_all(f.read_text(encoding="utf-8")):
             for pat in patterns(doc["detection"]):
                 n += 1
-                assert not re.search(r"\(\?(=|!|<=|<!)", pat), f"{f.name}: {pat}"
+                assert not re.search(r"\(\?(=|!|<=|<!)|\\[bBx]", pat), f"{f.name}: {pat}"
     assert n
