@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.20.0 - Unreleased - Traffic logs
+
+- **`edge-triage traffic` finds leads in exported firewall traffic logs.** It
+  adds sessions up per source, destination and port, so it sees what a
+  one-line rule cannot: sessions at regular intervals, uploads split over many
+  sessions, large DNS sessions, an application on another protocol's port,
+  scanning, and addresses in the published indicator sets. It reads CSV or
+  TSV with a header, JSON lines and key=value logs, needs no case, and makes no
+  network connection. A check whose columns are missing is `not-evaluated`.
+  Its thresholds are this project's inference, tested on synthetic data only.
+
 ## 0.19.4 - 2026-12-28 - Sigma rules that load offline
 
 - **Two Sigma rules no longer use lookaround**
